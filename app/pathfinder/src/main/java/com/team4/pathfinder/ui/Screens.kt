@@ -2,6 +2,7 @@ package com.team4.pathfinder.ui
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -112,6 +113,7 @@ fun PathfinderApp(vm: PathfinderViewModel) {
 
 @Composable
 private fun Header(vm: PathfinderViewModel) {
+    val context = LocalContext.current
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("Pathfinder", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
         val (label, color) = when (val m = vm.model) {
@@ -119,6 +121,7 @@ private fun Header(vm: PathfinderViewModel) {
             ModelState.Loading -> "Loading Llama" to MaterialTheme.colorScheme.primary
             else -> "Rules mode" to MaterialTheme.colorScheme.tertiary
         }
+        TextButton(onClick = { context.startActivity(Intent(context, com.team4.pathfinder.documents.PdfLibraryActivity::class.java)) }) { Text("My PDFs") }
         Pill(label, color, Modifier.selectable(selected = false, role = Role.Button) { vm.go(Screen.SETUP) })
     }
 }
